@@ -12,9 +12,15 @@ export interface OpsRequest {
   status: RequestStatus
   confidence: number
   receivedAt: string
+  reviewedAt: string | null
   summary: string
   documentExcerpt: string
   suggestedOwner: string
+  suggestedCategory: string
+  corrected: boolean
+  matchedSignals: string[]
+  rationale: string
+  classifier: string
   fields: Array<{ label: string; value: string }>
 }
 
@@ -32,6 +38,32 @@ export interface ActivityEvent {
   action: string
   detail: string
   createdAt: string
+}
+
+export interface RoutingRule {
+  category: string
+  owner: string
+  signals: string[]
+}
+
+export interface EvaluationSplit {
+  examples: number
+  categoryAccuracy: number
+  priorityAccuracy: number
+  amountExtraction: number | null
+  dateExtraction: number | null
+  autoReadyRate: number
+  autoReadyPrecision: number | null
+  heldForReviewRate: number
+  wronglyAutoReadied: number
+}
+
+export interface Evaluation {
+  classifier: string
+  dataset: string
+  autoReadyThreshold: number
+  dev: EvaluationSplit
+  holdout: EvaluationSplit
 }
 
 export type AppView = 'queue' | 'overview' | 'activity' | 'rules'

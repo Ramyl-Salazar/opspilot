@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Sparkles, X } from 'lucide-react'
 
+import { sampleMessages } from '../data'
 import type { CreateRequestInput, OpsRequest } from '../types'
 
 interface CreateRequestDialogProps {
@@ -24,6 +25,17 @@ export function CreateRequestDialog({ open, onClose, onCreate }: CreateRequestDi
   const titleRef = useRef<HTMLInputElement>(null)
   const dialogRef = useRef<HTMLElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
+  const closeRef = useRef<() => void>(() => undefined)
+
+  function close() {
+    setClosing(true)
+    window.setTimeout(() => {
+      setForm(initialForm)
+      setClosing(false)
+      onClose()
+    }, 150)
+  }
+  closeRef.current = close
 
   useEffect(() => {
     if (!open) return
@@ -41,7 +53,7 @@ export function CreateRequestDialog({ open, onClose, onCreate }: CreateRequestDi
     if (!open) return
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !submitting) {
-        close()
+        closeRef.current()
         return
       }
       if (event.key !== 'Tab') return
@@ -61,27 +73,13 @@ export function CreateRequestDialog({ open, onClose, onCreate }: CreateRequestDi
     return () => document.removeEventListener('keydown', handleKey)
   }, [open, submitting])
 
-  function close() {
-    setClosing(true)
-    window.setTimeout(() => {
-      setForm(initialForm)
-      setClosing(false)
-      onClose()
-    }, 150)
-  }
-
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setSubmitting(true)
     setError('')
     try {
       await onCreate(form)
-      setForm(initialForm)
-      setClosing(true)
-      window.setTimeout(() => {
-        setClosing(false)
-        onClose()
-      }, 150)
+      close()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'The request could not be created.')
     } finally {
@@ -99,7 +97,11 @@ export function CreateRequestDialog({ open, onClose, onCreate }: CreateRequestDi
           <div><span>NEW INTAKE</span><h2 id="create-title">Create a request</h2></div>
           <button className="icon-button" type="button" onClick={close} disabled={submitting} aria-label="Close create request"><X size={18} /></button>
         </header>
-        <p className="dialog-intro">Paste an incoming message. OpsPilot will extract details, classify it, and keep uncertain decisions in the review queue.</p>
+        <p className="dialog-intro">Paste an incoming message. OpsPilot extracts details, suggests a route, and keeps uncertain decisions in the review queue.</p>
+        <div className="sample-row" role="group" aria-label="Fill in a sample message">
+          <span>Try a sample</span>
+          {sampleMessages.map(({ label, ...sample }) => <button key={label} type="button" onClick={() => setForm(sample)}>{label}</button>)}
+        </div>
         <form onSubmit={submit}>
           <div className="form-grid">
             <label className="form-field form-field-wide"><span>Request title</span><input ref={titleRef} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} minLength={4} maxLength={140} required placeholder="e.g. Reimbursement for workshop materials" /></label>

@@ -1,0 +1,39 @@
+{
+  "classifier": "opspilot-rules-v2",
+  "dataset": "Synthetic, written and labelled by the developer. Not real user data.",
+  "autoReadyThreshold": 85,
+  "dev": {
+    "examples": 36,
+    "categoryAccuracy": 0.972,
+    "priorityAccuracy": 1.0,
+    "amountExtraction": 1.0,
+    "dateExtraction": 1.0,
+    "autoReadyRate": 0.5,
+    "autoReadyPrecision": 1.0,
+    "heldForReviewRate": 0.5,
+    "wronglyAutoReadied": 0,
+    "misses": [
+      "d36: expected Finance, got General (25%)"
+    ]
+  },
+  "holdout": {
+    "examples": 24,
+    "categoryAccuracy": 0.708,
+    "priorityAccuracy": 1.0,
+    "amountExtraction": 1.0,
+    "dateExtraction": 1.0,
+    "autoReadyRate": 0.25,
+    "autoReadyPrecision": 1.0,
+    "heldForReviewRate": 0.75,
+    "wronglyAutoReadied": 0,
+    "misses": [
+      "h04: expected Finance, got General (25%)",
+      "h07: expected IT support, got General (25%)",
+      "h10: expected Events, got General (25%)",
+      "h12: expected Events, got General (25%)",
+      "h14: expected Partnerships, got General (25%)",
+      "h19: expected People, got General (25%)",
+      "h20: expected People, got General (25%)"
+    ]
+  }
+}

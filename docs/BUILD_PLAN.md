@@ -2,9 +2,18 @@
 
 ## Current implementation status
 
-The technical foundation is implemented: responsive queue, request creation, deterministic classification, extracted fields, SQL persistence, signed organization-scoped demo access, human review, audit history, analytics, tests, and browser verification.
+**Built and verified:** responsive queue, intake with samples, rules classifier with visible reasoning, field extraction, human review with a validated lifecycle, route corrections, audit history, hosted Postgres with migrations, per-visitor sandboxes, rate limiting, a repeatable evaluation on synthetic data, unit, API, and browser tests, CI, and a live deployment.
 
-The remaining work is evidence and production hardening: interview a real operations owner, collect an anonymized evaluation set, replace demo identity and rules where justified, deploy, and measure a pilot. Those steps need real users, hosting accounts, and—if selected—a model provider.
+**Still needs real people, so it is not done:**
+
+- Interview a real operations owner and collect anonymized requests
+- Evaluate on that real data, since current results are synthetic
+- Pilot with 3 to 10 users and measure handling time, correction rate, and feedback
+- Write the quantified case study and resume bullet from those results
+
+**Deliberately not built yet:** real login and roles, a hosted AI model, file upload and parsing, and notifications to the routed team. These should follow pilot feedback, and a model should have to beat the rules on the same evaluation.
+
+The weekly plan below is the original plan, kept for reference.
 
 ## Outcome
 

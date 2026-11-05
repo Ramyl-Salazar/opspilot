@@ -9,3 +9,8 @@ __pycache__/
 *.db-*
 .codex/
 graphify-out/
+.env.*
+test-results/
+playwright-report/
+.vercel/
+.vercel

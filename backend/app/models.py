@@ -1,9 +1,10 @@
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
 
 RequestStatus = Literal["Needs review", "Ready to route", "In progress", "Resolved"]
 RequestPriority = Literal["Urgent", "High", "Normal"]
+Trimmed = StringConstraints(strip_whitespace=True)
 
 
 class ExtractedField(BaseModel):
@@ -22,9 +23,15 @@ class OpsRequest(BaseModel):
     status: RequestStatus
     confidence: int = Field(ge=0, le=100)
     receivedAt: str
+    reviewedAt: str | None
     summary: str
     documentExcerpt: str
     suggestedOwner: str
+    suggestedCategory: str
+    corrected: bool
+    matchedSignals: list[str]
+    rationale: str
+    classifier: str
     fields: list[ExtractedField]
 
 
@@ -32,11 +39,15 @@ class ReviewRequest(BaseModel):
     status: RequestStatus
 
 
+class CorrectRequest(BaseModel):
+    category: str = Field(min_length=2, max_length=60)
+
+
 class CreateRequest(BaseModel):
-    title: str = Field(min_length=4, max_length=140)
-    requester: str = Field(min_length=2, max_length=100)
+    title: Annotated[str, Trimmed, Field(min_length=4, max_length=140)]
+    requester: Annotated[str, Trimmed, Field(min_length=2, max_length=100)]
     source: Literal["Form", "Email", "Upload"]
-    content: str = Field(min_length=12, max_length=5000)
+    content: Annotated[str, Trimmed, Field(min_length=12, max_length=5000)]
 
 
 class CurrentUser(BaseModel):
@@ -58,3 +69,9 @@ class ActivityEvent(BaseModel):
     action: str
     detail: str
     createdAt: str
+
+
+class RoutingRule(BaseModel):
+    category: str
+    owner: str
+    signals: list[str]

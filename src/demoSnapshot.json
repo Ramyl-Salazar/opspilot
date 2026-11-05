@@ -1,0 +1,315 @@
+[
+  {
+    "id": "REQ-1050",
+    "title": "Reimbursement for venue deposit",
+    "requester": "Mara Santos",
+    "requesterInitials": "MS",
+    "source": "Upload",
+    "category": "Finance",
+    "priority": "High",
+    "status": "Needs review",
+    "confidence": 96,
+    "minutesAgo": 8,
+    "reviewedMinutesAgo": null,
+    "summary": "Attached is official receipt OR-88142 for the venue reservation deposit of ₱12,500.00. Kindly reimburse the amount to the account on file before November 12.",
+    "documentExcerpt": "Attached is official receipt OR-88142 for the venue reservation deposit of ₱12,500.00. Kindly reimburse the amount to the account on file before November 12.",
+    "suggestedCategory": "Finance",
+    "suggestedOwner": "Finance committee",
+    "corrected": false,
+    "matchedSignals": [
+      "reimbursement",
+      "receipt",
+      "₱"
+    ],
+    "rationale": "Matched 3 Finance signals; the next closest category was Events. Priority set by \"before\". An amount was detected, so a person signs off before routing.",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Mara Santos"
+      },
+      {
+        "label": "Source",
+        "value": "Upload"
+      },
+      {
+        "label": "Amount",
+        "value": "₱12,500.00"
+      },
+      {
+        "label": "Detected date",
+        "value": "November 12"
+      },
+      {
+        "label": "Reference",
+        "value": "OR-88142"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1049",
+    "title": "Member portal access issue",
+    "requester": "Ana Reyes",
+    "requesterInitials": "AR",
+    "source": "Form",
+    "category": "IT support",
+    "priority": "Urgent",
+    "status": "In progress",
+    "confidence": 96,
+    "minutesAgo": 51,
+    "reviewedMinutesAgo": 38,
+    "summary": "My old university email was deactivated, so the password reset for the portal keeps going there. I am locked out of my account and registration closes tonight. Reach me at ana.r…",
+    "documentExcerpt": "My old university email was deactivated, so the password reset for the portal keeps going there. I am locked out of my account and registration closes tonight. Reach me at ana.reyes@example.edu.",
+    "suggestedCategory": "IT support",
+    "suggestedOwner": "Systems team",
+    "corrected": false,
+    "matchedSignals": [
+      "password",
+      "locked out",
+      "portal",
+      "account"
+    ],
+    "rationale": "Matched 4 IT support signals; no other category matched. Priority set by \"tonight\".",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Ana Reyes"
+      },
+      {
+        "label": "Source",
+        "value": "Form"
+      },
+      {
+        "label": "Contact",
+        "value": "ana.reyes@example.edu"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1048",
+    "title": "Speaker confirmation for DevWeek",
+    "requester": "Luis Mendoza",
+    "requesterInitials": "LM",
+    "source": "Email",
+    "category": "Events",
+    "priority": "Normal",
+    "status": "Ready to route",
+    "confidence": 96,
+    "minutesAgo": 94,
+    "reviewedMinutesAgo": null,
+    "summary": "I am happy to confirm I will be a speaker at the DevWeek event on November 19. Please send the final program and venue map, and let me know which adapters will be available.",
+    "documentExcerpt": "I am happy to confirm I will be a speaker at the DevWeek event on November 19. Please send the final program and venue map, and let me know which adapters will be available.",
+    "suggestedCategory": "Events",
+    "suggestedOwner": "Programs team",
+    "corrected": false,
+    "matchedSignals": [
+      "event",
+      "speaker",
+      "venue",
+      "program",
+      "devweek"
+    ],
+    "rationale": "Matched 5 Events signals; no other category matched.",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Luis Mendoza"
+      },
+      {
+        "label": "Source",
+        "value": "Email"
+      },
+      {
+        "label": "Detected date",
+        "value": "November 19"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1047",
+    "title": "Sponsor booth fee for career fair",
+    "requester": "Bea Lim",
+    "requesterInitials": "BL",
+    "source": "Email",
+    "category": "Finance",
+    "priority": "High",
+    "status": "Needs review",
+    "confidence": 50,
+    "minutesAgo": 126,
+    "reviewedMinutesAgo": null,
+    "summary": "Northwind sent invoice INV-20418 for ₱8,000 covering their sponsor booth at the career fair. Should this go through partnerships since they are a sponsor, or is it a payment for…",
+    "documentExcerpt": "Northwind sent invoice INV-20418 for ₱8,000 covering their sponsor booth at the career fair. Should this go through partnerships since they are a sponsor, or is it a payment for finance? They need an answer by November 8.",
+    "suggestedCategory": "Finance",
+    "suggestedOwner": "Finance committee",
+    "corrected": false,
+    "matchedSignals": [
+      "invoice",
+      "payment",
+      "₱"
+    ],
+    "rationale": "Signals tie between Finance and Partnerships, so this is held for a person to decide. Priority set by \"payment\".",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Bea Lim"
+      },
+      {
+        "label": "Source",
+        "value": "Email"
+      },
+      {
+        "label": "Amount",
+        "value": "₱8,000"
+      },
+      {
+        "label": "Detected date",
+        "value": "November 8"
+      },
+      {
+        "label": "Reference",
+        "value": "INV-20418"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1046",
+    "title": "Partnership proposal from PixelForge",
+    "requester": "PixelForge Studio",
+    "requesterInitials": "PS",
+    "source": "Email",
+    "category": "Partnerships",
+    "priority": "Normal",
+    "status": "Ready to route",
+    "confidence": 96,
+    "minutesAgo": 205,
+    "reviewedMinutesAgo": 171,
+    "summary": "We would love to support your next event as a partner through in-kind design services. In return we hope to explore a sponsorship with category exclusivity and brand placement.…",
+    "documentExcerpt": "We would love to support your next event as a partner through in-kind design services. In return we hope to explore a sponsorship with category exclusivity and brand placement. Our proposal is attached.",
+    "suggestedCategory": "Partnerships",
+    "suggestedOwner": "External affairs",
+    "corrected": false,
+    "matchedSignals": [
+      "partnership",
+      "sponsorship",
+      "proposal",
+      "brand",
+      "exclusivity",
+      "in-kind"
+    ],
+    "rationale": "Matched 6 Partnerships signals; the next closest category was Events.",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "PixelForge Studio"
+      },
+      {
+        "label": "Source",
+        "value": "Email"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1045",
+    "title": "Keys for the org room",
+    "requester": "Jo Tan",
+    "requesterInitials": "JT",
+    "source": "Form",
+    "category": "General",
+    "priority": "Normal",
+    "status": "Needs review",
+    "confidence": 25,
+    "minutesAgo": 340,
+    "reviewedMinutesAgo": null,
+    "summary": "Who currently has the spare keys to the org room? The cabinet needs to be opened for inventory next week.",
+    "documentExcerpt": "Who currently has the spare keys to the org room? The cabinet needs to be opened for inventory next week.",
+    "suggestedCategory": "General",
+    "suggestedOwner": "Operations lead",
+    "corrected": false,
+    "matchedSignals": [],
+    "rationale": "No routing signal matched, so this needs a person to decide where it goes.",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Jo Tan"
+      },
+      {
+        "label": "Source",
+        "value": "Form"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1044",
+    "title": "Volunteer shift change",
+    "requester": "Noel Garcia",
+    "requesterInitials": "NG",
+    "source": "Form",
+    "category": "People",
+    "priority": "Normal",
+    "status": "Resolved",
+    "confidence": 96,
+    "minutesAgo": 1460,
+    "reviewedMinutesAgo": 1422,
+    "summary": "Can I swap my 8 AM registration shift with the 2 PM logistics slot? Jamie already agreed to trade, and the volunteer roster just needs updating.",
+    "documentExcerpt": "Can I swap my 8 AM registration shift with the 2 PM logistics slot? Jamie already agreed to trade, and the volunteer roster just needs updating.",
+    "suggestedCategory": "People",
+    "suggestedOwner": "Volunteer coordinator",
+    "corrected": false,
+    "matchedSignals": [
+      "volunteer",
+      "shift",
+      "swap",
+      "roster"
+    ],
+    "rationale": "Matched 4 People signals; no other category matched.",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Noel Garcia"
+      },
+      {
+        "label": "Source",
+        "value": "Form"
+      }
+    ]
+  },
+  {
+    "id": "REQ-1043",
+    "title": "Receipt books for the registration desk",
+    "requester": "Carla Dizon",
+    "requesterInitials": "CD",
+    "source": "Form",
+    "category": "Events",
+    "priority": "High",
+    "status": "Resolved",
+    "confidence": 76,
+    "minutesAgo": 2890,
+    "reviewedMinutesAgo": 2810,
+    "summary": "The registration desk at the career fair ran out of receipt books. Could someone bring two more pads tomorrow morning?",
+    "documentExcerpt": "The registration desk at the career fair ran out of receipt books. Could someone bring two more pads tomorrow morning?",
+    "suggestedCategory": "Finance",
+    "suggestedOwner": "Programs team",
+    "corrected": true,
+    "matchedSignals": [
+      "receipt"
+    ],
+    "rationale": "Matched 1 Finance signal; no other category matched. Priority set by \"tomorrow\".",
+    "classifier": "opspilot-rules-v2",
+    "fields": [
+      {
+        "label": "Requester",
+        "value": "Carla Dizon"
+      },
+      {
+        "label": "Source",
+        "value": "Form"
+      }
+    ]
+  }
+]
