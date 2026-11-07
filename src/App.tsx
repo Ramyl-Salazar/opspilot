@@ -198,7 +198,7 @@ export default function App() {
 
         {offline ? <div className="offline-banner" role="status"><WifiOff size={16} /><span>The API can't be reached, so this is a read-only sample.</span><button type="button" onClick={() => void load()}>Try again</button></div> : null}
         {introVisible && !offline && activeView === 'queue' ? (
-          <div className="intro-banner"><div><strong>Messy requests in, reviewable decisions out.</strong><span>This is your own sandbox with made-up data. Change anything.</span></div><div className="intro-actions"><button type="button" className="approve-button" onClick={() => { setGuideOpen(true); dismissIntro() }}>Take the two-minute tour</button><button type="button" className="icon-button" aria-label="Dismiss introduction" onClick={dismissIntro}><X size={16} /></button></div></div>
+          <div className="intro-banner"><div><strong>Messy requests in, reviewable decisions out.</strong><span>This is your own sandbox with made-up data. Use sample or fictional details only.</span></div><div className="intro-actions"><button type="button" className="approve-button" onClick={() => { setGuideOpen(true); dismissIntro() }}>Take the two-minute tour</button><button type="button" className="icon-button" aria-label="Dismiss introduction" onClick={dismissIntro}><X size={16} /></button></div></div>
         ) : null}
 
         {activeView === 'queue' ? (

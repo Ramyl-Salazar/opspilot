@@ -97,7 +97,7 @@ export function CreateRequestDialog({ open, onClose, onCreate }: CreateRequestDi
           <div><span>NEW INTAKE</span><h2 id="create-title">Create a request</h2></div>
           <button className="icon-button" type="button" onClick={close} disabled={submitting} aria-label="Close create request"><X size={18} /></button>
         </header>
-        <p className="dialog-intro">Paste an incoming message. OpsPilot extracts details, suggests a route, and keeps uncertain decisions in the review queue.</p>
+        <p className="dialog-intro">Paste an incoming message. OpsPilot extracts details, suggests a route, and keeps uncertain decisions in the review queue. This is a public demo: use samples or fictional details only. Submitted requests are saved in the demo database, and expired sandboxes are cleared during later API activity.</p>
         <div className="sample-row" role="group" aria-label="Fill in a sample message">
           <span>Try a sample</span>
           {sampleMessages.map(({ label, ...sample }) => <button key={label} type="button" onClick={() => setForm(sample)}>{label}</button>)}
