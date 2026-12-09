@@ -112,7 +112,7 @@ def classify_request(request: CreateRequest) -> ClassificationResult:
     summary = normalized if len(normalized) <= 180 else f"{normalized[:177].rstrip()}…"
     fields = [ExtractedField(label="Requester", value=request.requester), ExtractedField(label="Source", value=request.source)]
     for label, pattern in (("Amount", AMOUNT_PATTERN), ("Detected date", DATE_PATTERN), ("Reference", REFERENCE_PATTERN), ("Contact", EMAIL_PATTERN)):
-        match = pattern.search(request.content)
+        match = pattern.search(text if label == "Amount" else request.content)
         if match:
             fields.append(ExtractedField(label=label, value=match.group(0).strip()))
 

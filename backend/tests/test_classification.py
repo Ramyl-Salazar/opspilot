@@ -48,6 +48,14 @@ def test_money_always_needs_human_sign_off() -> None:
     assert without_money.auto_ready is True
 
 
+def test_amount_in_title_needs_human_sign_off() -> None:
+    result = classify("Reimbursement for ₱900 receipt", "Reimburse this receipt and invoice for payment.")
+    assert result.confidence >= 85
+    assert field(result, "Amount") == "₱900"
+    assert result.auto_ready is False
+    assert "person signs off" in result.rationale
+
+
 def test_extracts_fields() -> None:
     result = classify("Invoice", "Pay invoice INV-20418 for ₱8,000.50 by December 3, 2026. Contact bea@example.org.")
     assert field(result, "Amount") == "₱8,000.50"
