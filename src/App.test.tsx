@@ -99,9 +99,13 @@ describe('App', () => {
     await screen.findByRole('button', { name: 'Approve & route' })
     fireEvent.click(screen.getByRole('button', { name: 'Resolved', pressed: false }))
     expect(screen.queryByText('Member portal access issue')).not.toBeInTheDocument()
-    expect(screen.getByText('Volunteer shift change')).toBeInTheDocument()
+    expect(screen.getAllByText('Volunteer shift change')).toHaveLength(2)
+    const detail = screen.getByRole('complementary', { name: 'Selected request details' })
+    expect(within(detail).getByRole('heading', { name: 'Volunteer shift change' })).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText('Search requests'), { target: { value: 'no such thing' } })
     expect(screen.getByText('No matching requests')).toBeInTheDocument()
+    expect(within(detail).queryByRole('heading', { name: 'Volunteer shift change' })).not.toBeInTheDocument()
+    expect(within(detail).getByText('Select a request')).toBeInTheDocument()
   })
 
   it('falls back to a read-only sample when the API is down', async () => {
