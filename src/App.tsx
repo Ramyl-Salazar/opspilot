@@ -93,7 +93,7 @@ export default function App() {
     return matchesFilter && searchable.includes(query.trim().toLowerCase())
   }), [requests, activeFilter, query])
 
-  const selected = requests.find((request) => request.id === selectedId) ?? filteredRequests[0]
+  const selected = filteredRequests.find((request) => request.id === selectedId) ?? filteredRequests[0]
   const reviewCount = requests.filter((request) => request.status === 'Needs review').length
   const routedCount = requests.filter((request) => request.status === 'Ready to route').length
   const urgentCount = requests.filter((request) => request.priority === 'Urgent' && request.status !== 'Resolved').length
