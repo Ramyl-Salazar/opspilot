@@ -27,7 +27,10 @@ async function authorizedFetch(path: string, options: RequestInit = {}): Promise
   if (options.body) headers.set('Content-Type', 'application/json')
   let response = await fetch(path, { ...options, headers })
   if (response.status === 401) {
-    window.sessionStorage.removeItem(TOKEN_KEY)
+    // Another request may have refreshed this session while this response was in flight.
+    if (window.sessionStorage.getItem(TOKEN_KEY) === token) {
+      window.sessionStorage.removeItem(TOKEN_KEY)
+    }
     const refreshed = await ensureToken()
     headers.set('Authorization', `Bearer ${refreshed}`)
     response = await fetch(path, { ...options, headers })
