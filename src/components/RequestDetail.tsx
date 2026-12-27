@@ -63,7 +63,7 @@ export function RequestDetail({ request, events, categories, saving, readOnly, n
           {request.status !== 'Resolved' ? <button className="secondary-button" type="button" disabled={saving || readOnly} aria-expanded={correcting} onClick={() => setCorrecting(!correcting)}><PencilLine size={14} />Correct route</button> : null}
         </div>
         {correcting ? (
-          <form className="correct-form" onSubmit={(event) => { event.preventDefault(); onCorrect(category); setCorrecting(false) }}>
+          <form className="correct-form" onSubmit={(event) => { event.preventDefault(); onCorrect(category) }}>
             <label><span>Correct category</span><select value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((option) => <option key={option}>{option}</option>)}</select></label>
             <button className="approve-button" type="submit" disabled={saving || category === request.category}>Save correction</button>
           </form>
