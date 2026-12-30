@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import App from './App'
@@ -110,6 +110,33 @@ describe('App', () => {
     expect(await screen.findByText(/read-only sample/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Approve & route' })).toBeDisabled()
     expect(screen.getByRole('button', { name: /New request/ })).toBeDisabled()
+  })
+
+  it('keeps a newer retry result when an earlier retry finishes later', async () => {
+    let finishSlowRetry!: (response: Response) => void
+    const slowRetry = new Promise<Response>((resolve) => { finishSlowRetry = resolve })
+    let requestCalls = 0
+    vi.stubGlobal('fetch', vi.fn(async (path: string) => {
+      if (path === '/api/auth/demo') return json({ token: 'token' })
+      if (path === '/api/requests') {
+        requestCalls += 1
+        if (requestCalls === 1) throw new Error('network down')
+        if (requestCalls === 2) return slowRetry
+        return json(offlineRequests())
+      }
+      if (path === '/api/activity' || path === '/api/rules') return json([])
+      return json(null, 404)
+    }))
+
+    render(<App />)
+    const retry = await screen.findByRole('button', { name: 'Try again' })
+    fireEvent.click(retry)
+    fireEvent.click(retry)
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument())
+
+    await act(async () => { finishSlowRetry(json({}, 503)) })
+    expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /New request/ })).toBeEnabled()
   })
 
   it('remembers that the introduction was dismissed', async () => {

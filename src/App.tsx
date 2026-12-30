@@ -51,12 +51,15 @@ export default function App() {
   const [introVisible, setIntroVisible] = useState(() => window.localStorage.getItem(INTRO_KEY) === null)
   const searchRef = useRef<HTMLInputElement>(null)
   const detailRef = useRef<HTMLElement>(null)
+  const loadId = useRef(0)
 
   const refreshActivity = useCallback(async () => setActivity(await getActivity()), [])
 
   const load = useCallback(async () => {
+    const currentLoad = ++loadId.current
     setLoading(true)
     const [requestResult, activityResult, ruleResult, evaluationResult] = await Promise.all([getRequests(), getActivity(), getRules(), getEvaluation()])
+    if (currentLoad !== loadId.current) return
     setRequests(requestResult.items)
     setSelectedId(requestResult.items[0]?.id ?? '')
     setOffline(requestResult.offline)
